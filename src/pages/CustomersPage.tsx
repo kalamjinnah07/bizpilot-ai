@@ -1,0 +1,5 @@
+import { PlusOutlined } from '@ant-design/icons'
+import { Button, Card, Empty, Table, Tag } from 'antd'
+import { PageHeader } from '../components/PageHeader'
+import { customers } from '../data/demoData'
+export function CustomersPage() { return <><PageHeader title="Customers" description="Manage the people and businesses you serve." action={<Button type="primary" icon={<PlusOutlined />} disabled title="Customer creation requires a backend connection">Add customer</Button>} /><Card className="section-card"><Table aria-label="Demo customers" locale={{ emptyText: <Empty description="No demo customers available" /> }} rowKey="email" dataSource={customers} scroll={{ x: 700 }} columns={[{ title: 'Customer', dataIndex: 'name' }, { title: 'Company', dataIndex: 'company' }, { title: 'Email', dataIndex: 'email' }, { title: 'Total spend', dataIndex: 'totalSpend', render: (value: number) => `₹${value.toLocaleString('en-IN')}` }, { title: 'Status', dataIndex: 'status', render: (status) => <Tag color={status === 'Active' ? 'success' : 'blue'}>{status}</Tag> }]} /></Card></> }
