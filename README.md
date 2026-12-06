@@ -2,7 +2,7 @@
 
 BizPilot AI is a Buildathon 1.0 project exploring a focused business command centre for small teams. It presents essential business information—customers, invoices, activities, automations, reports, and future AI workflows—in one clear workspace.
 
-> **Project status:** Phase 1 frontend prototype. All dashboard figures and records are clearly labelled demo data. There is no live database, authentication flow, LLM integration, or AI-generated response in the running frontend.
+> **Project status:** Customer, invoice, and task management plus the dashboard summary are connected to the Express API and MariaDB database. The historical revenue chart and other prototype areas may still use demo data. There is no authentication flow or LLM integration.
 
 ## Problem statement
 
@@ -13,26 +13,29 @@ Small businesses often manage invoicing, customer updates, recurring work, and r
 ### Frontend experience
 
 - Responsive SaaS dashboard built with React, TypeScript, and Ant Design.
-- Collapsible sidebar navigation for Dashboard, Invoices, Customers, AI Assistant, Automations, Reports, and Settings.
-- Dashboard metrics, revenue visualisation, recent invoices, and business activity feed.
-- Customer and invoice data tables with responsive horizontal scrolling and accessible empty states.
-- Clearly labelled demo data throughout the interface.
+- Collapsible sidebar navigation for Dashboard, Invoices, Customers, Tasks, AI Assistant, Automations, Reports, and Settings.
+- Live dashboard summary cards, audit-log activity feed, and operational counts; the historical revenue chart remains labelled demo data.
+- Customer, invoice, and task management tables with responsive horizontal scrolling, pagination, filtering, and accessible loading/error/empty states.
+- Customer, invoice, task, and dashboard data are loaded from the backend; other prototype areas may still use demo data.
 - Accessible navigation landmarks, icon labels, status messaging, and disabled controls for unavailable actions.
 - Functional client-side navigation using React Router.
 - An AI Assistant screen that explicitly reports its unconnected state; it does **not** fabricate answers.
 
-### Backend scaffold (not an integrated product feature)
+### Backend APIs
 
-The repository includes a separate `backend/` Express and TypeScript scaffold with a health route, CORS configuration, central error handling, and MySQL schema/seed scripts. It is not connected to the frontend, and MySQL functionality has not been tested against a running database. It should not be represented as a completed backend feature for this submission.
+- Express and TypeScript API with health, customer, invoice, task, and dashboard summary routes, centralized error handling, and parameterized MariaDB queries.
+- Customer, invoice, and task CRUD operations with Zod validation and pagination; task and invoice lists support filtering.
+- `GET /api/dashboard/summary` returns independent customer, invoice, and task aggregates plus recent audit-log records.
+- Invoice and task requests use the existing tables and respect their customer foreign keys; the application does not modify the database schema.
 
 ## Planned features
 
-- Connect the React interface to authenticated Express API endpoints.
-- Provision and test MySQL migrations, persistence, and seed data in a real database.
+- Add authentication and roles to the existing API.
+- Expand database-backed features beyond customer, invoice, and task management.
 - Add user authentication, roles, and audit history.
 - Implement document ingestion, retrieval-augmented generation (RAG), and a governed LLM integration.
 - Add explicit user approval workflows before any automated external action.
-- Replace all demo metrics, invoices, customers, reports, and automations with live data.
+- Replace remaining demo metrics, reports, and automations with live data.
 - Add automated tests, monitoring, deployment configuration, and role-aware settings.
 
 ## Technology stack
@@ -42,7 +45,7 @@ The repository includes a separate `backend/` Express and TypeScript scaffold wi
 | Frontend | React 19, TypeScript, Vite |
 | UI and icons | Ant Design, Ant Design Icons |
 | Navigation | React Router |
-| Backend scaffold | Node.js, Express, TypeScript |
+| Backend | Node.js, Express, TypeScript |
 | Database preparation | MySQL via `mysql2` |
 | Planned AI layer | Python, RAG, LLM provider integration |
 
@@ -52,7 +55,7 @@ The repository includes a separate `backend/` Express and TypeScript scaffold wi
 bizpilot-ai/
 ├── src/                 # React pages, components, demo data, and types
 ├── public/              # Static Vite assets
-├── backend/             # Unintegrated Express/MySQL preparation scaffold
+├── backend/             # Express API and MariaDB integration
 ├── package.json         # Frontend scripts and dependencies
 └── README.md
 ```
