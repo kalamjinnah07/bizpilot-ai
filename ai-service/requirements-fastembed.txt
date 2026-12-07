@@ -1,0 +1,4 @@
+# Optional: local embedding model support. NOT installed by default and NOT required by any test.
+# Install only on a machine where `python -c "import onnxruntime"` succeeds (see README, Phase 3.3).
+-r requirements.txt
+fastembed>=0.9,<1.0
