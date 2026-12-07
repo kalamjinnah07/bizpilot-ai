@@ -42,6 +42,9 @@ The service listens on `http://127.0.0.1:8001` by default. Health checks are ava
 
 - `GET /health`
 - `GET /api/v1/health`
+- `GET /api/v1/health/db` runs `SELECT 1` with the read-only account and returns `{"status": "ok" | "not_configured" | "unavailable"}` (HTTP 503 unless `ok`). It never returns driver errors or credentials.
+
+The service refuses to start a database connection if `DB_READONLY_USER` or `DB_READONLY_PASSWORD` is empty, or if the user is `root`. Connections set `SESSION TRANSACTION READ ONLY` as defense in depth. Optional live tests (`tests/test_db_connection.py`) run only when both variables are set.
 
 Both endpoints return the service status and configured service name. Interactive API documentation is available at `/docs`.
 
